@@ -7,6 +7,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import sales.core.Category;
+import sales.core.Supplier;
 import sales.feature.base.validation.ValidationMessages;
 import sales.feature.base.ui.helpers.NumberField;
 import sales.feature.base.ui.helpers.JavaFXUtils;
@@ -36,10 +37,12 @@ public class ProductNewView {
     public record ViewModel(
             String productName,
             int categoryId,
+            int supplierId,
             double price,
             int unitsInStock,
             boolean discontinued,
             List<Category> categoryChoices,
+            List<Supplier> supplierChoices,
             ValidationMessages messages,
             Consumer<ProductData.Unvalidated> onSave
     ) {}
@@ -65,15 +68,22 @@ public class ProductNewView {
                 .orElse(null));
         addValidatedFieldToGrid("Category", categoryChoiceBox, grid, 1, viewModel.messages().get("categoryId"));
 
+        var supplierChoiceBox = JavaFXUtils.createChoiceBox(viewModel.supplierChoices(), Supplier::companyName);
+        supplierChoiceBox.getSelectionModel().select(viewModel.supplierChoices().stream()
+        .filter(sup -> sup.id() == viewModel.supplierId())
+                .findFirst()
+                .orElse(null));
+        addValidatedFieldToGrid("Supplier", supplierChoiceBox, grid, 2, viewModel.messages().get("supplierId"));
+
         var priceTextField = new NumberField(viewModel.price(), false, 2);
-        addValidatedFieldToGrid("Price", priceTextField, grid, 2,viewModel.messages().get("price"));
+        addValidatedFieldToGrid("Price", priceTextField, grid, 3,viewModel.messages().get("price"));
 
         var stockTextField = new NumberField(viewModel.unitsInStock(), false, 0);
-        addValidatedFieldToGrid("Units In Stock", stockTextField, grid, 3, viewModel.messages().get("stock"));
+        addValidatedFieldToGrid("Units In Stock", stockTextField, grid, 4, viewModel.messages().get("stock"));
 
         var discontinuedChoice = new CheckBox("");
         discontinuedChoice.setSelected(viewModel.discontinued());
-        addValidatedFieldToGrid("Discontinued", discontinuedChoice, grid, 4, viewModel.messages().get("discontinued"));
+        addValidatedFieldToGrid("Discontinued", discontinuedChoice, grid, 5, viewModel.messages().get("discontinued"));
 
 
         var pane = new BorderPane();
@@ -83,9 +93,11 @@ public class ProductNewView {
         saveButton.setId("save-button");
         saveButton.setOnAction(_ -> {
             var selectedCategory = categoryChoiceBox.getSelectionModel().getSelectedItem();
+            var selectedSupplier = supplierChoiceBox.getSelectionModel().getSelectedItem();
             viewModel.onSave().accept(new ProductData.Unvalidated(
                     nameTextField.getText(),
                     selectedCategory != null ? selectedCategory.id() : -1,
+                    selectedSupplier != null ? selectedCategory.id() : -1,
                     priceTextField.getValue(),
                     stockTextField.getIntValue(),
                     discontinuedChoice.isSelected()));

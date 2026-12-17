@@ -2,6 +2,7 @@ package sales.feature.base.data;
 
 import sales.feature.category.CategoryRepository;
 import sales.feature.product.ProductRepository;
+import sales.feature.supplier.SupplierRepository;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -31,11 +32,14 @@ public class DataService {
      */
     private final CategoryRepository categoryRepository;
 
+    private final SupplierRepository supplierRepository;
+
     public DataService(String connectionString) throws DataAccessException {
         try {
             this.connection = DriverManager.getConnection(connectionString);
             this.productRepository = new ProductRepository(connection);
             this.categoryRepository = new CategoryRepository(connection);
+            this.supplierRepository = new SupplierRepository(connection);
         } catch (SQLException e) {
             logger.log(Level.SEVERE, "Could not connect to database.", e);
             throw new DataAccessException("Could not connect to database.", e);
@@ -62,4 +66,5 @@ public class DataService {
     public CategoryRepository getCategoryRepository() {
         return categoryRepository;
     }
+    public SupplierRepository getSupplierRepository() {return supplierRepository;}
 }

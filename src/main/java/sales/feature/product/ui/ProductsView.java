@@ -38,11 +38,12 @@ public class ProductsView {
         var idCol = createColumn("ID", Product::id);
         var nameCol = createColumn("Name", Product::name);
         var categoryCol = createColumn("Category", Product::categoryName);
+        var supplierCol = createColumn("Supplier", Product::supplierName);
         var priceCol = createColumn("Price", Product::price);
         var stockCol = createColumn("Units In Stock", Product::unitsInStock);
         var discontinuedCol = createColumn("Discontinued", Product::discontinued);
 
-        table.getColumns().addAll(List.of(idCol, nameCol, categoryCol, priceCol, stockCol, discontinuedCol));
+        table.getColumns().addAll(List.of(idCol, nameCol, categoryCol, supplierCol, priceCol, stockCol, discontinuedCol));
 
         setOnDoubleClick(table, viewModel.onProductSelected());
 

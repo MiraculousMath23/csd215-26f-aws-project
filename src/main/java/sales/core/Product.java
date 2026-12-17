@@ -4,6 +4,7 @@ public record Product(
         int id,
         String name,
         Category category,
+        Supplier supplier,
         double price,
         int unitsInStock,
         boolean discontinued
@@ -19,6 +20,9 @@ public record Product(
         if (category == null) {
             throw new IllegalArgumentException("Product category is required.");
         }
+        if (supplier == null) {
+            throw new IllegalArgumentException("Product supplier is required.");
+        }
         if (price < 0) {
             throw new IllegalArgumentException("Product price must be non-negative.");
         }
@@ -33,5 +37,9 @@ public record Product(
      */
     public String categoryName() {
         return category.name();
+    }
+
+    public String supplierName() {
+        return supplier.companyName();
     }
 }

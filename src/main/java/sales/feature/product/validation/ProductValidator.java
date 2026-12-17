@@ -40,6 +40,10 @@ public class ProductValidator {
             messages.add("categoryId", "Category must be set.");
         }
 
+        if (product.supplierId() <= 0) {
+            messages.add("supplierId", "Supplier must be set.");
+        }
+
         if (product.price() < 0) {
             messages.add("price", "Product price must be non-negative.");
         }
@@ -52,6 +56,7 @@ public class ProductValidator {
             return new Result.Pass(new ProductData.Validated(
                     name.trim(),
                     product.categoryId(),
+                    product.supplierId(),
                     product.price(),
                     product.unitsInStock(),
                     product.discontinued()

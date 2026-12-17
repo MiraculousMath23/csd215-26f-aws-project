@@ -11,6 +11,8 @@ import sales.feature.product.ui.ProductNewView;
 import sales.feature.product.ui.ProductsView;
 
 import sales.feature.product.validation.ProductData;
+import sales.feature.supplier.SupplierRepository;
+
 import static sales.feature.product.validation.ProductValidator.Result.*;
 
 /**
@@ -20,11 +22,13 @@ public class ProductController extends BaseController {
 
     private final ProductRepository repo;
     private final CategoryRepository categoryRepo;
+    private final SupplierRepository supplierRepo;
 
-    public ProductController(MainWindow mainWindow, ProductRepository productRepo, CategoryRepository categoryRepo) {
+    public ProductController(MainWindow mainWindow, ProductRepository productRepo, CategoryRepository categoryRepo, SupplierRepository supplierRepo) {
         super(mainWindow);
         this.repo = productRepo;
         this.categoryRepo = categoryRepo;
+        this.supplierRepo = supplierRepo;
     }
 
     /**
@@ -47,10 +51,12 @@ public class ProductController extends BaseController {
             var viewModel = new ProductNewView.ViewModel(
                     "",
                     -1,
+                    -1,
                     0.0,
                     0,
                     false,
                     categoryRepo.all(),
+                    supplierRepo.all(),
                     ValidationMessages.none(),
                     this::createProduct
                     );
@@ -69,10 +75,12 @@ public class ProductController extends BaseController {
             var viewModel = new ProductNewView.ViewModel(
                     unvalidatedProduct.name(),
                     unvalidatedProduct.categoryId(),
+                    unvalidatedProduct.supplierId(),
                     unvalidatedProduct.price(),
                     unvalidatedProduct.unitsInStock(),
                     unvalidatedProduct.discontinued(),
                     categoryRepo.all(),
+                    supplierRepo.all(),
                     validationMessages,
                     this::createProduct
             );
@@ -91,10 +99,12 @@ public class ProductController extends BaseController {
                     p.id(),
                     p.name(),
                     p.category().id(),
+                    p.supplier().id(),
                     p.price(),
                     p.unitsInStock(),
                     p.discontinued(),
                     categoryRepo.all(),
+                    supplierRepo.all(),
                     ValidationMessages.none(),
                     this::updateProduct,
                     this::deleteProduct
@@ -116,10 +126,12 @@ public class ProductController extends BaseController {
                     productId,
                     unvalidatedProduct.name(),
                     unvalidatedProduct.categoryId(),
+                    unvalidatedProduct.supplierId(),
                     unvalidatedProduct.price(),
                     unvalidatedProduct.unitsInStock(),
                     unvalidatedProduct.discontinued(),
                     categoryRepo.all(),
+                    supplierRepo.all(),
                     validationMessages,
                     this::updateProduct,
                     this::deleteProduct
@@ -170,10 +182,12 @@ public class ProductController extends BaseController {
                             productId,
                             p.name(),
                             p.categoryId(),
+                            p.supplierId(),
                             p.price(),
                             p.unitsInStock(),
                             p.discontinued(),
                             categoryRepo.all(),
+                            supplierRepo.all(),
                             result.messages(),
                             this::updateProduct,
                             this::deleteProduct
