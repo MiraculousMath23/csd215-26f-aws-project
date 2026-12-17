@@ -6,7 +6,9 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import sales.feature.category.CategoryController;
 import sales.feature.product.ProductController;
+import sales.feature.supplier.SupplierController;
 import sales.feature.base.data.DataService;
+import sales.feature.supplier.SupplierRepository;
 
 /**
  * The main JavaFX application class that hooks our program into the JavaFX system.
@@ -31,16 +33,20 @@ public class SalesApp extends Application {
             this.dataService = new DataService("jdbc:sqlite:northwind.db");
             var productRepo = dataService.getProductRepository();
             var categoryRepo = dataService.getCategoryRepository();
+            var supplierRepo = dataService.getSupplierRepository();
 
             var layoutManager = new LayoutManager();
-            var productController = new ProductController(layoutManager, productRepo, categoryRepo);
+            var productController = new ProductController(layoutManager, productRepo, categoryRepo, supplierRepo);
             var categoryController = new CategoryController(layoutManager, categoryRepo);
+            var supplierController = new SupplierController(layoutManager, supplierRepo);
 
             layoutManager.init(primaryStage,
                     productController::showNewProduct,
                     categoryController::showNewCategory,
+                    supplierController::showNewSupplier,
                     productController::showProducts,
-                    categoryController::showCategories
+                    categoryController::showCategories,
+                    supplierController::showSuppliers
             );
         } catch (Exception e) {
             var alert = new Alert(Alert.AlertType.ERROR);

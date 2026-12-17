@@ -42,8 +42,10 @@ public class LayoutManager implements MainWindow {
     public void init(Stage primaryStage,
                          Runnable onNewProductClicked,
                          Runnable onNewCategoryClicked,
+                         Runnable onNewSupplierClicked,
                          Runnable onViewProductsClicked,
-                         Runnable onViewCategoriesClicked
+                         Runnable onViewCategoriesClicked,
+                         Runnable onViewSuppliersClicked
     ) {
         this.primaryStage = primaryStage;
 
@@ -57,7 +59,9 @@ public class LayoutManager implements MainWindow {
         newProductItem.setOnAction(_ -> onNewProductClicked.run());
         MenuItem newCategoryItem = new MenuItem("Category");
         newCategoryItem.setOnAction(_ -> onNewCategoryClicked.run());
-        newMenu.getItems().addAll(newProductItem, newCategoryItem);
+        MenuItem newSupplierItem = new MenuItem("Supplier");
+        newSupplierItem.setOnAction(_ -> onNewSupplierClicked.run());
+        newMenu.getItems().addAll(newProductItem, newCategoryItem, newSupplierItem);
 
         MenuItem exitItem = new MenuItem("Exit");
         exitItem.setOnAction(_ -> javafx.application.Platform.exit());
@@ -69,8 +73,10 @@ public class LayoutManager implements MainWindow {
         productsItem.setOnAction(_ -> onViewProductsClicked.run());
         MenuItem categoriesItem = new MenuItem("Categories");
         categoriesItem.setOnAction(_ -> onViewCategoriesClicked.run());
+        MenuItem suppliersItem = new MenuItem("Suppliers");
+        suppliersItem.setOnAction(_ -> onViewSuppliersClicked.run());
 
-        viewMenu.getItems().addAll(productsItem, categoriesItem);
+        viewMenu.getItems().addAll(productsItem, categoriesItem, suppliersItem);
 
         var menuBar = new MenuBar();
         menuBar.getMenus().addAll(fileMenu, viewMenu);

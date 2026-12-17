@@ -9,6 +9,7 @@ public sealed interface ProductData {
      * Raw, unvalidated data entered by the user
      * @param name
      * @param categoryId
+     * @param supplierId
      * @param price
      * @param unitsInStock
      * @param discontinued
@@ -16,6 +17,7 @@ public sealed interface ProductData {
     record Unvalidated(
             String name,
             int categoryId,
+            int supplierId,
             double price,
             int unitsInStock,
             boolean discontinued
@@ -32,6 +34,7 @@ public sealed interface ProductData {
     record Validated(
             String name,
             int categoryId,
+            int supplierId,
             double price,
             int unitsInStock,
             boolean discontinued

@@ -4,8 +4,12 @@ You may NOT use AI to complete this reflection. All answer you provide must be i
 
 In a list below...
 1. Identify ALL (including nested) new data types that you added that constitute 'data' in the sense of data/calculations/actions discussed in class.
+   2. Supplier : contact name, company name, contact title, phone, supplier ID
 2. For each new class/record/interface that is NOT simply data, identify **with justification** whether the methods defined on that class/record/interface are calculations or actions
+   3. everything in the supplier package that is not the answer to Q1
 3. Identify whether each of the following packages should be considered 'functional core' vs 'imperative shell': `sales.controllers`, `sales.core.validation`, `sales.data`, `sales.ui.views`
 4. Explain...
    1. What a sealed interface is
+      2. an interface that is sealed. (sorry im just tired)
    2. Why the Validated/Unvalidated data types you created are useful despite appearing redundant
+      3. because they are different one works like a faker dependancy while the other requires input. 

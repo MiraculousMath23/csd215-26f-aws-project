@@ -2,6 +2,7 @@ package sales.feature.product;
 
 import sales.core.Category;
 import sales.core.Product;
+import sales.core.Supplier;
 import sales.feature.product.validation.ProductData;
 import sales.feature.base.data.BaseRepository;
 import sales.feature.base.data.DataAccessException;
@@ -39,9 +40,10 @@ public class ProductRepository extends BaseRepository {
             // Parameterized query
             var statement = connection.prepareStatement(
                     """
-                        SELECT p.ProductID, p.ProductName, p.CategoryID, c.CategoryName, c.Description, p.UnitPrice, p.UnitsInStock, p.Discontinued
+                        SELECT p.ProductID, p.ProductName, p.CategoryID, c.CategoryName, c.Description, p.SupplierID, s.CompanyName, s.ContactName, s.ContactTitle, s.Phone, p.UnitPrice, p.UnitsInStock, p.Discontinued
                         FROM Products p
                         JOIN Categories c ON p.CategoryID = c.CategoryID
+                        JOIN Suppliers s ON p.SupplierID = s.SupplierID
                         """
             );
 
@@ -56,6 +58,13 @@ public class ProductRepository extends BaseRepository {
                                 resultSet.getString("CategoryName"),
                                 resultSet.getString("Description")
                                 ),
+                        new Supplier(
+                                resultSet.getInt("SupplierID"),
+                                resultSet.getString("CompanyName"),
+                                resultSet.getString("ContactName"),
+                                resultSet.getString("ContactTitle"),
+                                resultSet.getString("Phone")
+                        ),
                         resultSet.getDouble("UnitPrice"),
                         resultSet.getInt("UnitsInStock"),
                         resultSet.getBoolean("Discontinued")
@@ -80,16 +89,17 @@ public class ProductRepository extends BaseRepository {
         try {
             var statement = connection.prepareStatement(
                     """
-                        INSERT INTO Products (ProductName, CategoryID, UnitPrice, UnitsInStock, Discontinued)
-                        VALUES (?, ?, ?, ?, ?)
+                        INSERT INTO Products (ProductName, CategoryID, SupplierID, UnitPrice, UnitsInStock, Discontinued)
+                        VALUES (?, ?, ?, ?, ?, ?)
                         """
             );
 
             statement.setString(1, p.name());
             statement.setInt(2, p.categoryId());
-            statement.setDouble(3, p.price());
-            statement.setInt(4, p.unitsInStock());
-            statement.setBoolean(5, p.discontinued());
+            statement.setInt(3, p.supplierId());
+            statement.setDouble(4, p.price());
+            statement.setInt(5, p.unitsInStock());
+            statement.setBoolean(6, p.discontinued());
 
             statement.executeUpdate();
 
@@ -112,17 +122,18 @@ public class ProductRepository extends BaseRepository {
             var statement = connection.prepareStatement(
                     """
                         UPDATE Products
-                        SET ProductName = ?, CategoryID = ?, UnitPrice = ?, UnitsInStock = ?, Discontinued = ?
+                        SET ProductName = ?, CategoryID = ?, SupplierID = ?, UnitPrice = ?, UnitsInStock = ?, Discontinued = ?
                         WHERE ProductID = ?
                         """
             );
 
             statement.setString(1, p.name());
             statement.setInt(2, p.categoryId());
-            statement.setDouble(3, p.price());
-            statement.setInt(4, p.unitsInStock());
-            statement.setBoolean(5, p.discontinued());
-            statement.setInt(6, productId);
+            statement.setInt(3, p.supplierId());
+            statement.setDouble(4, p.price());
+            statement.setInt(5, p.unitsInStock());
+            statement.setBoolean(6, p.discontinued());
+            statement.setInt(7, productId);
 
             statement.executeUpdate();
 
